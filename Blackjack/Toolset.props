@@ -1,0 +1,17 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Use the build host's native toolset unless /p:PlatformToolset overrides it. -->
+  <PropertyGroup>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <!-- The installer queries this target through each candidate MSBuild, including VS 2019. -->
+  <Target Name="InspectBlackjackToolset">
+    <Error Condition="'$(_ToolsetFound)' != 'true'" Text="$(PlatformToolset) is unavailable for $(Platform) in $(VSInstallDir)." />
+    <Message Importance="high" Text="BJTOOLS|$(PlatformToolset)|$(VCToolsVersion)|$(VCToolsInstallDir)|$(WindowsSDK_IncludePath)|$(WindowsSdkDir)" />
+  </Target>
+</Project>
